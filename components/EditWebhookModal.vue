@@ -71,7 +71,7 @@ const props = defineProps<{
 			webhook_url: string;
 			opt_in_webhook_url: string;
 			contact_us_secret_key: string;
-			opt_in_secret_key: string;
+			opt_in_webhook_secret_key: string;
 		};
 	} | null; // Allow it to be null when the modal is closed
 }>();
@@ -115,7 +115,7 @@ watch(
 			state.webhook_url = newWebhook.account.webhook_url ?? '';
 			state.opt_in_webhook_url = newWebhook.account.opt_in_webhook_url ?? '';
 			state.contact_us_secret_key = newWebhook.account.contact_us_secret_key ?? '';
-			state.opt_in_secret_key = newWebhook.account.opt_in_secret_key ?? '';
+			state.opt_in_secret_key = newWebhook.account.opt_in_webhook_secret_key ?? '';
 		} else {
 			// Reset the form when the modal is closed
 			state.webhook_url = '';
