@@ -112,14 +112,16 @@ watch(
 	(newWebhook) => {
 		if (newWebhook && newWebhook.account) {
 			// Update the form state with the current value
-			state.webhook_url = newWebhook.account.webhook_url;
-			state.opt_in_webhook_url = newWebhook.account.opt_in_webhook_url;
-			state.contact_us_secret_key = newWebhook.account.contact_us_secret_key;
-			state.opt_in_secret_key = newWebhook.account.opt_in_secret_key;
+			state.webhook_url = newWebhook.account.webhook_url ?? '';
+			state.opt_in_webhook_url = newWebhook.account.opt_in_webhook_url ?? '';
+			state.contact_us_secret_key = newWebhook.account.contact_us_secret_key ?? '';
+			state.opt_in_secret_key = newWebhook.account.opt_in_secret_key ?? '';
 		} else {
 			// Reset the form when the modal is closed
 			state.webhook_url = '';
 			state.opt_in_webhook_url = '';
+			state.contact_us_secret_key = '';
+			state.opt_in_secret_key = '';
 		}
 	}
 );
