@@ -144,7 +144,7 @@ const submitForm = async (event: FormSubmitEvent<Schema>) => {
 					webhook_url: event.data.webhook_url,
 					opt_in_webhook_url: event.data.opt_in_webhook_url,
 					contact_us_secret_key: event.data.contact_us_secret_key,
-					opt_in_secret_key: event.data.opt_in_secret_key,
+					opt_in_webhook_secret_key: event.data.opt_in_secret_key,
 				},
 			}
 		);
