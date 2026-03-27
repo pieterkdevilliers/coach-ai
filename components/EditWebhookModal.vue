@@ -30,8 +30,15 @@
 				<UFormGroup label="Contact Us Destination URL" name="Contact Us Destination URL">
 					<UInput v-model="state.webhook_url" />
 				</UFormGroup>
+				<UFormGroup label="Contact Us Webhook Secret Key" name="Contact Us Webhook Secret Key">
+					<UInput v-model="state.contact_us_secret_key" />
+				</UFormGroup>
+				<hr>
 				<UFormGroup label="Opt-in Destination URL" name="Opt-in Destination URL">
 					<UInput v-model="state.opt_in_webhook_url" />
+				</UFormGroup>
+				<UFormGroup label="Opt-in Webhook Secret Key" name="Opt-in Webhook Secret Key">
+					<UInput v-model="state.opt_in_secret_key" />
 				</UFormGroup>
 
 				<div class="flex justify-end gap-2 pt-4">
@@ -62,7 +69,9 @@ const props = defineProps<{
 	webhook: {
 		account: {
 			webhook_url: string;
-			opt_in_webhook_url: string
+			opt_in_webhook_url: string;
+			contact_us_secret_key: string;
+			opt_in_secret_key: string;
 		};
 	} | null; // Allow it to be null when the modal is closed
 }>();
@@ -84,6 +93,8 @@ const handleClose = () => {
 const schema = z.object({
 	webhook_url: z.string(),
 	opt_in_webhook_url: z.string(),
+	contact_us_secret_key: z.string(),
+	opt_in_secret_key: z.string(),
 });
 
 type Schema = z.output<typeof schema>;
@@ -92,6 +103,8 @@ type Schema = z.output<typeof schema>;
 const state = reactive<Schema>({
 	webhook_url: '',
 	opt_in_webhook_url: '',
+	contact_us_secret_key: '',
+	opt_in_secret_key: '',
 });
 
 watch(
@@ -101,6 +114,8 @@ watch(
 			// Update the form state with the current value
 			state.webhook_url = newWebhook.account.webhook_url;
 			state.opt_in_webhook_url = newWebhook.account.opt_in_webhook_url;
+			state.contact_us_secret_key = newWebhook.account.contact_us_secret_key;
+			state.opt_in_secret_key = newWebhook.account.opt_in_secret_key;
 		} else {
 			// Reset the form when the modal is closed
 			state.webhook_url = '';
@@ -126,6 +141,8 @@ const submitForm = async (event: FormSubmitEvent<Schema>) => {
 				body: {
 					webhook_url: event.data.webhook_url,
 					opt_in_webhook_url: event.data.opt_in_webhook_url,
+					contact_us_secret_key: event.data.contact_us_secret_key,
+					opt_in_secret_key: event.data.opt_in_secret_key,
 				},
 			}
 		);
